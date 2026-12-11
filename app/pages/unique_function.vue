@@ -206,10 +206,9 @@
       title="RecipeManager/CustomCrafting"
     >
       <p>
-        <router-link
-          class="text-blue-500 underline decoration-transparent underline-offset-2 transition-colors duration-500 hover:decoration-blue-500"
+        <AppTextLink
           to="/original_recipes"
-          >独自レシピ</router-link
+          >独自レシピ</AppTextLink
         >
         <span>のページにてレシピ一覧参照</span>
       </p>

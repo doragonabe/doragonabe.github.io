@@ -20,7 +20,7 @@
           {{ field.prefix ?? index + 1 }}
         </span>
         <input
-          class="block w-full rounded-r-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          :class="FORM_INPUT_CLASS"
           :id="field.id"
           :placeholder="field.placeholder"
           :type="field.type ?? 'text'"
@@ -84,7 +84,7 @@
         :key="`strength-${index}`"
       >
         <select
-          class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          :class="FORM_SELECT_CLASS"
           v-model="userInfo.sf[index]"
         >
           <option value=""></option>
@@ -107,7 +107,7 @@
         URL (QRコード)
       </label>
       <input
-        class="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+        :class="FORM_STANDALONE_INPUT_CLASS"
         id="url"
         placeholder="URLを入力"
         type="url"
@@ -119,6 +119,13 @@
 
 <script lang="ts" setup>
 import type { VirtualBackgroundUserInfo } from "~/utils/virtualBackground";
+import {
+  FORM_INPUT_CLASS,
+  FORM_INPUT_PREFIX_CLASS,
+  FORM_RADIO_LABEL_CLASS,
+  FORM_SELECT_CLASS,
+  FORM_STANDALONE_INPUT_CLASS,
+} from "~/utils/uiClasses";
 import {
   STRENGTHS_FINDER_LANGUAGE_OPTIONS,
   STRENGTHS_FINDER_POSITION_OPTIONS,
@@ -159,10 +166,8 @@ interface TextFieldGroup {
 }
 
 const oneThirdColumnClass = "md:col-span-1";
-const inputPrefixClass =
-  "inline-flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-100 px-3 text-sm text-gray-600";
-const radioLabelClass =
-  "cursor-pointer rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 select-none peer-checked:bg-gray-900 peer-checked:text-white hover:bg-gray-50";
+const inputPrefixClass = FORM_INPUT_PREFIX_CLASS;
+const radioLabelClass = FORM_RADIO_LABEL_CLASS;
 
 const textFieldGroups: TextFieldGroup[] = [
   {

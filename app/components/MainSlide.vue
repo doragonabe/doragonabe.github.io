@@ -1,73 +1,28 @@
 <template>
   <div class="slider-container w-full">
     <div class="slider-area w-full">
-      <div class="slider-item">
+      <div
+        class="slider-item"
+        v-for="slide in slides"
+        :key="slide.src"
+        :style="{ animationDelay: slide.delay }"
+      >
         <svg
           viewBox="0, 0, 400, 180"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <clipPath id="clipPath">
-            <path
-              d="M 400 125 C 400 139.419 382 177 331 151 C 309 190 232.248 166.212 199 153 C 90 109.686 40 141.096 0 160 L 0 0 C 0 0 395 0 400 0"
-            />
+          <clipPath :id="slide.clipPathId">
+            <path :d="CLIP_PATH_D" />
           </clipPath>
           <image
-            href="~/assets/images/slide1.webp"
+            :clip-path="`url(#${slide.clipPathId})`"
+            :href="slide.src"
+            fetchpriority="high"
             height="180"
             width="400"
-            fetchpriority="high"
-            clip-path="url(#clipPath)"
           />
           <path
-            d="M 72 121 C 47.059 121.44 22.504 128.238 0 139 L 0 160 C 68 125 110 121 199 153 C 309.969 192.899 327 157 331 151 C 380.587 177.197 400 140.086 400 125 C 400 123.952 400 125.489 400 125 C 378 158 359 154 330 146 C 289 172 217 149 199 143 C 164 130 120 118 72 121"
-            fill="#39b2ff"
-            opacity=".3"
-          />
-        </svg>
-      </div>
-      <div class="slider-item">
-        <svg
-          viewBox="0, 0, 400, 180"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <clipPath id="clipPath">
-            <path
-              d="M 400 125 C 400 139.419 382 177 331 151 C 309 190 232.248 166.212 199 153 C 90 109.686 40 141.096 0 160 L 0 0 C 0 0 395 0 400 0"
-            />
-          </clipPath>
-          <image
-            href="~/assets/images/slide2.webp"
-            height="180"
-            width="400"
-            fetchpriority="high"
-            clip-path="url(#clipPath)"
-          />
-          <path
-            d="M 72 121 C 47.059 121.44 22.504 128.238 0 139 L 0 160 C 68 125 110 121 199 153 C 309.969 192.899 327 157 331 151 C 380.587 177.197 400 140.086 400 125 C 400 123.952 400 125.489 400 125 C 378 158 359 154 330 146 C 289 172 217 149 199 143 C 164 130 120 118 72 121"
-            fill="#39b2ff"
-            opacity=".3"
-          />
-        </svg>
-      </div>
-      <div class="slider-item">
-        <svg
-          viewBox="0, 0, 400, 180"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <clipPath id="clipPath">
-            <path
-              d="M 400 125 C 400 139.419 382 177 331 151 C 309 190 232.248 166.212 199 153 C 90 109.686 40 141.096 0 160 L 0 0 C 0 0 395 0 400 0"
-            />
-          </clipPath>
-          <image
-            href="~/assets/images/slide3.webp"
-            height="180"
-            width="400"
-            fetchpriority="high"
-            clip-path="url(#clipPath)"
-          />
-          <path
-            d="M 72 121 C 47.059 121.44 22.504 128.238 0 139 L 0 160 C 68 125 110 121 199 153 C 309.969 192.899 327 157 331 151 C 380.587 177.197 400 140.086 400 125 C 400 123.952 400 125.489 400 125 C 378 158 359 154 330 146 C 289 172 217 149 199 143 C 164 130 120 118 72 121"
+            :d="WAVE_PATH_D"
             fill="#39b2ff"
             opacity=".3"
           />
@@ -94,22 +49,10 @@
   animation: slideShow 15s linear infinite;
 }
 
-.slider-item:first-child {
-  animation-delay: -2s;
-}
-
-.slider-item:nth-child(2) {
-  animation-delay: 3s;
-}
-
-.slider-item:nth-child(3) {
-  animation-delay: 8s;
-}
-
-.slider-item img {
+.slider-item svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
 @keyframes slideShow {
@@ -134,3 +77,19 @@
   }
 }
 </style>
+<script lang="ts" setup>
+import slide1 from "~/assets/images/slide1.webp";
+import slide2 from "~/assets/images/slide2.webp";
+import slide3 from "~/assets/images/slide3.webp";
+
+const CLIP_PATH_D =
+  "M 400 125 C 400 139.419 382 177 331 151 C 309 190 232.248 166.212 199 153 C 90 109.686 40 141.096 0 160 L 0 0 C 0 0 395 0 400 0";
+const WAVE_PATH_D =
+  "M 72 121 C 47.059 121.44 22.504 128.238 0 139 L 0 160 C 68 125 110 121 199 153 C 309.969 192.899 327 157 331 151 C 380.587 177.197 400 140.086 400 125 C 400 123.952 400 125.489 400 125 C 378 158 359 154 330 146 C 289 172 217 149 199 143 C 164 130 120 118 72 121";
+
+const slides = [
+  { src: slide1, delay: "-2s", clipPathId: "main-slide-clip-1" },
+  { src: slide2, delay: "3s", clipPathId: "main-slide-clip-2" },
+  { src: slide3, delay: "8s", clipPathId: "main-slide-clip-3" },
+] as const;
+</script>
