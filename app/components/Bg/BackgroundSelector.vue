@@ -5,13 +5,14 @@
       <div>
         <div class="flex flex-col gap-2">
           <button
-            class="inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition"
+            :class="[
+              OPTION_BUTTON_CLASS,
+              getOptionButtonClass(
+                backgroundType === selectedBackgroundType,
+                'blue'
+              ),
+            ]"
             v-for="backgroundType in backgroundTypes"
-            :class="
-              backgroundType === selectedBackgroundType
-                ? 'border-blue-600 bg-blue-600 text-white shadow'
-                : 'border-blue-600 bg-white text-blue-600 hover:bg-blue-50'
-            "
             :key="backgroundType"
             @click="selectedBackgroundType = backgroundType"
             type="button"
@@ -25,13 +26,11 @@
       <div>
         <div class="flex flex-col gap-2">
           <button
-            class="inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition"
+            :class="[
+              OPTION_BUTTON_CLASS,
+              getOptionButtonClass(logoType === selectedLogoType, 'rose'),
+            ]"
             v-for="logoType in logoTypes"
-            :class="
-              logoType === selectedLogoType
-                ? 'border-rose-600 bg-rose-600 text-white shadow'
-                : 'border-rose-600 bg-white text-rose-600 hover:bg-rose-50'
-            "
             :key="logoType"
             @click="selectedLogoType = logoType"
             type="button"
@@ -61,6 +60,7 @@
 </template>
 <script lang="ts" setup>
 import type { BackgroundType, LogoType } from "~/utils/virtualBackground";
+import { OPTION_BUTTON_CLASS } from "~/utils/uiClasses";
 import {
   BACKGROUND_TYPES,
   LOGO_TYPES,
@@ -74,10 +74,25 @@ const selectedBackgroundType = defineModel<BackgroundType>(
   "selectedBackgroundType",
   {
     required: true,
-  }
+  },
 );
 
 const selectedLogoType = defineModel<LogoType>("selectedLogoType", {
   required: true,
 });
+
+const getOptionButtonClass = (
+  selected: boolean,
+  color: "blue" | "rose",
+): string => {
+  if (color === "blue") {
+    return selected
+      ? "border-blue-600 bg-blue-600 text-white shadow"
+      : "border-blue-600 bg-white text-blue-600 hover:bg-blue-50";
+  }
+
+  return selected
+    ? "border-rose-600 bg-rose-600 text-white shadow"
+    : "border-rose-600 bg-white text-rose-600 hover:bg-rose-50";
+};
 </script>

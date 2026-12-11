@@ -59,7 +59,7 @@
               class="text-center"
               v-for="(item, itemIndex) in section"
               :class="{ 'border-t border-stone-400/55': itemIndex > 0 }"
-              :key="item.label"
+              :key="getMenuItemKey(item)"
             >
               <NuxtLink
                 class="block bg-white px-1 py-3 transition duration-500 hover:bg-yellow-100/70"
@@ -247,7 +247,12 @@ main {
 }
 </style>
 <script lang="ts" setup>
-import type { RoutesNamesList } from "@typed-router";
+import {
+  DESKTOP_MENU_SECTIONS,
+  SIDEBAR_MENU_ITEMS,
+  getMenuItemKey,
+} from "~/utils/navigation";
+import type { AppMenuRouteName } from "~/utils/navigation";
 
 const mainTitle = "doragonabe site";
 useHead({
@@ -259,88 +264,8 @@ useHead({
   },
 });
 
-type MenuRouteName = Exclude<RoutesNamesList, "slug">;
-
-type RouteMenuItem = {
-  kind: "route";
-  label: string;
-  name: MenuRouteName;
-  subtitle?: string;
-};
-
-type ExternalMenuItem = {
-  kind: "external";
-  label: string;
-  href: string;
-  note: string;
-};
-
-type DesktopMenuItem = RouteMenuItem | ExternalMenuItem;
-
-const primaryMenuItems: RouteMenuItem[] = [
-  {
-    kind: "route",
-    label: "トップ",
-    name: "index",
-    subtitle: "Top",
-  },
-  {
-    kind: "route",
-    label: "サーバールール",
-    name: "server_rules",
-    subtitle: "Server Rules",
-  },
-  {
-    kind: "route",
-    label: "サーバー紹介",
-    name: "server_introduction",
-    subtitle: "Server Introduction",
-  },
-  {
-    kind: "route",
-    label: "サーバー仕様",
-    name: "server_specifications",
-    subtitle: "Server Specifications",
-  },
-  {
-    kind: "route",
-    label: "Q & A",
-    name: "q_and_a",
-    subtitle: "Q & A",
-  },
-] as const;
-
-const secondaryMenuItems: DesktopMenuItem[] = [
-  {
-    kind: "external",
-    label: "dynmap",
-    href: "http://soarerserver.mydns.jp:8123/",
-    note: "※外部リンク",
-  },
-  {
-    kind: "route",
-    label: "独自機能",
-    name: "unique_function",
-  },
-  {
-    kind: "route",
-    label: "独自レシピ",
-    name: "original_recipes",
-  },
-] as const;
-
-const isRouteMenuItem = (item: DesktopMenuItem): item is RouteMenuItem => {
-  return item.kind === "route";
-};
-
-const sidebarMenuItems: RouteMenuItem[] = [
-  ...primaryMenuItems,
-  ...secondaryMenuItems.filter(isRouteMenuItem),
-];
-const desktopMenuSections: DesktopMenuItem[][] = [
-  primaryMenuItems,
-  secondaryMenuItems,
-];
+const sidebarMenuItems = SIDEBAR_MENU_ITEMS;
+const desktopMenuSections = DESKTOP_MENU_SECTIONS;
 const showGithubWidgets = appEnv() === "github";
 
 const isActive = ref<boolean>(false);
@@ -355,7 +280,7 @@ const toggleMenu = () => {
   isActive.value = !isActive.value;
 };
 
-const isCurrentRoute = (name: MenuRouteName) => route.name === name;
+const isCurrentRoute = (name: AppMenuRouteName) => route.name === name;
 
 const contentsRef = ref<HTMLDivElement | null>(null);
 const subRef = ref<HTMLDivElement | null>(null);
