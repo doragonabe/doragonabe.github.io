@@ -247,12 +247,12 @@ main {
 }
 </style>
 <script lang="ts" setup>
+import type { AppMenuRouteName } from "~/utils/navigation";
 import {
   DESKTOP_MENU_SECTIONS,
-  SIDEBAR_MENU_ITEMS,
   getMenuItemKey,
+  SIDEBAR_MENU_ITEMS,
 } from "~/utils/navigation";
-import type { AppMenuRouteName } from "~/utils/navigation";
 
 const mainTitle = "doragonabe site";
 useHead({

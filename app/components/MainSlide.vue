@@ -15,11 +15,11 @@
             <path :d="CLIP_PATH_D" />
           </clipPath>
           <image
-            :clip-path="`url(#${slide.clipPathId})`"
-            :href="slide.src"
-            fetchpriority="high"
             height="180"
             width="400"
+            fetchpriority="high"
+            :clip-path="`url(#${slide.clipPathId})`"
+            :href="slide.src"
           />
           <path
             :d="WAVE_PATH_D"

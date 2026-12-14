@@ -43,9 +43,9 @@ import type {
   VirtualBackgroundUserInfo,
 } from "~/utils/virtualBackground";
 import {
+  createInitialVirtualBackgroundUserInfo,
   DEFAULT_BACKGROUND_TYPE,
   DEFAULT_LOGO_TYPE,
-  createInitialVirtualBackgroundUserInfo,
 } from "~/utils/virtualBackground";
 
 const selectedBackgroundType = ref<BackgroundType>(DEFAULT_BACKGROUND_TYPE);

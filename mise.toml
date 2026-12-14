@@ -1,5 +1,5 @@
 [tools]
 # mise ls-remote node
 # mise ls-remote pnpm
-'node' = "26.5.0"
-'pnpm' = "10.34.3"
+'node' = "26.15.0"
+'pnpm' = "12.29.0"

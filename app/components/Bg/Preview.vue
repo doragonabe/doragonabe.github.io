@@ -33,8 +33,8 @@ import type {
   VirtualBackgroundUserInfo,
 } from "~/utils/virtualBackground";
 import {
-  STRENGTHS_FINDER_TRAITS,
   getVirtualBackgroundImagePath,
+  STRENGTHS_FINDER_TRAITS,
 } from "~/utils/virtualBackground";
 
 const CANVAS_FALLBACK_WIDTH = 1920;
@@ -50,7 +50,7 @@ const TEXT_COLOR_BY_BACKGROUND: Record<BackgroundType, string> = {
 };
 
 const strengthsFinderTraitMap = new Map<string, StrengthsFinderTrait>(
-  STRENGTHS_FINDER_TRAITS.map((trait) => [trait.name, trait]),
+  STRENGTHS_FINDER_TRAITS.map((trait) => [trait.name, trait])
 );
 
 const props = defineProps<{
@@ -68,7 +68,7 @@ const qrCodeSource = useQRCode(
   {
     width: 160,
     margin: 0,
-  },
+  }
 );
 
 let renderVersion = 0;
@@ -87,7 +87,7 @@ const loadImage = (src: string) => {
 
 const loadBackgroundImage = (
   backgroundType: BackgroundType,
-  logoType: LogoType,
+  logoType: LogoType
 ) => loadImage(getVirtualBackgroundImagePath(backgroundType, logoType));
 
 const getCanvasContext = () => {
@@ -107,7 +107,7 @@ const renderPreview = async () => {
 
   const background = await loadBackgroundImage(
     props.backgroundType,
-    props.logoType,
+    props.logoType
   );
   if (version !== renderVersion) {
     return;
@@ -126,7 +126,7 @@ const drawUserInfo = (
   context: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
   info: VirtualBackgroundUserInfo,
-  backgroundType: BackgroundType,
+  backgroundType: BackgroundType
 ) => {
   context.fillStyle = TEXT_COLOR_BY_BACKGROUND[backgroundType];
 
@@ -134,7 +134,7 @@ const drawUserInfo = (
     context,
     canvas,
     [info.department, info.section, info.group],
-    360,
+    360
   );
   drawJoinedLine(context, canvas, [info.role, info.role2, info.role3], 405);
   drawJoinedLine(context, canvas, [info.other1, info.other2, info.other3], 450);
@@ -147,7 +147,7 @@ const drawJoinedLine = (
   context: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
   values: string[],
-  y: number,
+  y: number
 ) => {
   const text = values.filter(Boolean).join("  ");
   if (!text) {
@@ -162,7 +162,7 @@ const drawJoinedLine = (
 const drawName = (
   context: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
-  info: VirtualBackgroundUserInfo,
+  info: VirtualBackgroundUserInfo
 ) => {
   if (info.name) {
     context.font = "bold 78px YuGothic";
@@ -172,7 +172,7 @@ const drawName = (
       info.name,
       canvas.width - RIGHT_MARGIN,
       560,
-      8,
+      8
     );
   }
 
@@ -186,7 +186,7 @@ const drawName = (
 const drawContactInfo = (
   context: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
-  info: VirtualBackgroundUserInfo,
+  info: VirtualBackgroundUserInfo
 ) => {
   const lines = [
     info.slack ? `Slack : @${info.slack}` : "",
@@ -204,7 +204,7 @@ const drawContactInfo = (
 
 const drawStrengthsFinder = (
   context: CanvasRenderingContext2D,
-  info: VirtualBackgroundUserInfo,
+  info: VirtualBackgroundUserInfo
 ) => {
   if (!info.sf_position) {
     return;
@@ -225,7 +225,7 @@ const drawStrengthsFinder = (
       STRENGTH_BOX.width,
       STRENGTH_BOX.height,
       trait,
-      info.sf_lang,
+      info.sf_lang
     );
   });
 };
@@ -247,7 +247,7 @@ const drawStrengthsFinderBox = (
   width: number,
   height: number,
   trait: StrengthsFinderTrait,
-  language: StrengthsFinderLanguage,
+  language: StrengthsFinderLanguage
 ) => {
   context.fillStyle = trait.backgroundColor;
   context.fillRect(x, y, width, height);
@@ -265,7 +265,7 @@ const drawQrCode = async (
   context: CanvasRenderingContext2D,
   qrCode: string,
   url: string,
-  version: number,
+  version: number
 ) => {
   if (!url || !qrCode) {
     return;
@@ -284,7 +284,7 @@ const drawTextWithSpacingAlignRight = (
   text: string,
   x: number,
   y: number,
-  letterSpacing: number,
+  letterSpacing: number
 ) => {
   let currentPosition = x;
   const chars = Array.from(text).reverse();
@@ -318,6 +318,6 @@ watch(
     () => qrCodeSource.value,
   ],
   renderPreview,
-  { deep: true },
+  { deep: true }
 );
 </script>

@@ -2,8 +2,8 @@
   <div class="grid grid-cols-3 gap-x-4 gap-y-4 px-4">
     <EyeCatchMenuCard
       v-for="item in menuItems"
-      :key="getMenuItemKey(item)"
       :item="item"
+      :key="getMenuItemKey(item)"
     />
   </div>
 </template>

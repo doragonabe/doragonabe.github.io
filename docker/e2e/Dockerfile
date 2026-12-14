@@ -1,7 +1,7 @@
-FROM node:23-bullseye
+FROM node:26.15.0-bookworm
 
 # グローバルに pnpm を入れる
-RUN npm install -g pnpm
+RUN npm install -g pnpm@12.29.0
 
 # Playwright の依存ライブラリをまとめて入れる
 RUN apt-get update && \

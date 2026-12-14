@@ -15,7 +15,7 @@ services:
       - ./test-results:/app/test-results:delegated
 
       # スナップショットをホストに同期
-      - ./tests/pages/app.nuxt.spec.ts-snapshots:/app/tests/pages/app.nuxt.spec.ts-snapshots:delegated
+      - ./app/tests/pages/app.nuxt.spec.ts-snapshots:/app/app/tests/pages/app.nuxt.spec.ts-snapshots:delegated
     environment:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
       LANG: C.UTF-8

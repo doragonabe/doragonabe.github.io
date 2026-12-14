@@ -5,6 +5,7 @@
       <div>
         <div class="flex flex-col gap-2">
           <button
+            v-for="backgroundType in backgroundTypes"
             :class="[
               OPTION_BUTTON_CLASS,
               getOptionButtonClass(
@@ -12,7 +13,6 @@
                 'blue'
               ),
             ]"
-            v-for="backgroundType in backgroundTypes"
             :key="backgroundType"
             @click="selectedBackgroundType = backgroundType"
             type="button"
@@ -26,11 +26,11 @@
       <div>
         <div class="flex flex-col gap-2">
           <button
+            v-for="logoType in logoTypes"
             :class="[
               OPTION_BUTTON_CLASS,
               getOptionButtonClass(logoType === selectedLogoType, 'rose'),
             ]"
-            v-for="logoType in logoTypes"
             :key="logoType"
             @click="selectedLogoType = logoType"
             type="button"
@@ -59,12 +59,12 @@
   </div>
 </template>
 <script lang="ts" setup>
-import type { BackgroundType, LogoType } from "~/utils/virtualBackground";
 import { OPTION_BUTTON_CLASS } from "~/utils/uiClasses";
+import type { BackgroundType, LogoType } from "~/utils/virtualBackground";
 import {
   BACKGROUND_TYPES,
-  LOGO_TYPES,
   getVirtualBackgroundImagePath,
+  LOGO_TYPES,
 } from "~/utils/virtualBackground";
 
 const backgroundTypes = BACKGROUND_TYPES;
@@ -74,7 +74,7 @@ const selectedBackgroundType = defineModel<BackgroundType>(
   "selectedBackgroundType",
   {
     required: true,
-  },
+  }
 );
 
 const selectedLogoType = defineModel<LogoType>("selectedLogoType", {
@@ -83,7 +83,7 @@ const selectedLogoType = defineModel<LogoType>("selectedLogoType", {
 
 const getOptionButtonClass = (
   selected: boolean,
-  color: "blue" | "rose",
+  color: "blue" | "rose"
 ): string => {
   if (color === "blue") {
     return selected

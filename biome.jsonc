@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "extends": [],
   "files": {
     "ignoreUnknown": true,
@@ -16,8 +16,9 @@
       "!test-results",
     ],
   },
+  // 整形は prettier に任せ、biome は lint だけに使う
   "formatter": {
-    "indentStyle": "space",
+    "enabled": false,
   },
   "overrides": [
     {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  createInitialVirtualBackgroundUserInfo,
   DEFAULT_BACKGROUND_TYPE,
   DEFAULT_LOGO_TYPE,
-  STRENGTHS_FINDER_TRAITS,
-  createInitialVirtualBackgroundUserInfo,
   getVirtualBackgroundImagePath,
+  STRENGTHS_FINDER_TRAITS,
 } from "~/utils/virtualBackground";
 
 describe("virtualBackground", () => {

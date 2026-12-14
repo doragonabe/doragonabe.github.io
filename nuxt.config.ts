@@ -100,9 +100,31 @@ export default defineNuxtConfig({
   },
 
   /**
+   * 本番ビルドで console.* と debugger を削除する
+   * Vite 8 は Oxc で minify するため、nuxt-security の removeLoggers（esbuild.drop）は効かない
+   */
+  vite: {
+    $client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            minify: {
+              compress: { dropConsole: true, dropDebugger: true },
+              mangle: true,
+              codegen: true,
+            },
+          },
+        },
+      },
+    },
+  },
+
+  /**
    * https://nuxt-security.vercel.app/getting-started/installation
    */
   security: {
+    // vite.$client の minify 設定で削除するため無効化
+    removeLoggers: false,
     headers: {
       contentSecurityPolicy: {
         "default-src": ["'self'"],
