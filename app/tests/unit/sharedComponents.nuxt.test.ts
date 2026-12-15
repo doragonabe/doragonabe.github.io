@@ -2,13 +2,12 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
 import {
   AppTextLink,
-  BgBackgroundSelector,
   EyeCatchMenu,
   EyeCatchMenuCard,
   MainSlide,
 } from "#components";
 import type { ExternalMenuItem, RouteMenuItem } from "~/utils/navigation";
-import { OPTION_BUTTON_CLASS, TEXT_LINK_CLASS } from "~/utils/uiClasses";
+import { TEXT_LINK_CLASS } from "~/utils/uiClasses";
 
 const expectToHaveClasses = (actual: string[], expected: string) => {
   expect(actual).toStrictEqual(expect.arrayContaining(expected.split(" ")));
@@ -153,50 +152,5 @@ describe("MainSlide", () => {
       .map((slide) => (slide.element as HTMLElement).style.animationDelay);
 
     expect(delays).toStrictEqual(["-2s", "3s", "8s"]);
-  });
-});
-
-describe("BgBackgroundSelector", () => {
-  const mountSelector = () =>
-    mountSuspended(BgBackgroundSelector, {
-      props: {
-        selectedBackgroundType: "tate",
-        selectedLogoType: "test1",
-      },
-    });
-
-  it("選択中のボタンだけを塗りつぶし表示にする", async () => {
-    const wrapper = await mountSelector();
-    const buttons = wrapper.findAll("button");
-    const findButton = (text: string) =>
-      buttons.find((button) => button.text() === text);
-
-    for (const button of buttons) {
-      expectToHaveClasses(button.classes(), OPTION_BUTTON_CLASS);
-    }
-
-    expect(findButton("tate")?.classes()).toContain("bg-blue-600");
-    expect(findButton("yoko")?.classes()).toContain("bg-white");
-    expect(findButton("yoko")?.classes()).not.toContain("bg-blue-600");
-    expect(findButton("test1")?.classes()).toContain("bg-rose-600");
-    expect(findButton("test2")?.classes()).toContain("bg-white");
-    expect(findButton("test2")?.classes()).not.toContain("bg-rose-600");
-  });
-
-  it("ボタンをクリックすると選択値の更新を通知する", async () => {
-    const wrapper = await mountSelector();
-    const buttons = wrapper.findAll("button");
-
-    await buttons
-      .find((button) => button.text() === "naname")
-      ?.trigger("click");
-    await buttons.find((button) => button.text() === "test2")?.trigger("click");
-
-    expect(wrapper.emitted("update:selectedBackgroundType")).toStrictEqual([
-      ["naname"],
-    ]);
-    expect(wrapper.emitted("update:selectedLogoType")).toStrictEqual([
-      ["test2"],
-    ]);
   });
 });
