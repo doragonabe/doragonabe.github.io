@@ -1,0 +1,13 @@
+# ビルドスクリプト(postinstall 等)の実行を許可する依存パッケージ
+allowBuilds:
+  "@biomejs/biome": true
+  "@parcel/watcher": true
+  "@tailwindcss/oxide": true
+  esbuild: true
+  sharp: true
+  vue-demi: true
+
+# 依存パッケージのバージョンを上書きする
+overrides:
+  # js-beautify(@vue/test-utils 経由)が非推奨の glob@13 に依存しているため
+  "js-beautify>glob": ^15.0.3

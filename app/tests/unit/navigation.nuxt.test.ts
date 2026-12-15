@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
+import type { ExternalMenuItem, RouteMenuItem } from "~/utils/navigation";
 import {
   DESKTOP_MENU_SECTIONS,
   EYECATCH_MENU_ITEMS,
+  getMenuItemKey,
+  isRouteMenuItem,
   PRIMARY_MENU_ITEMS,
   SECONDARY_MENU_ITEMS,
   SIDEBAR_MENU_ITEMS,
-  getMenuItemKey,
-  isRouteMenuItem,
 } from "~/utils/navigation";
-import type { ExternalMenuItem, RouteMenuItem } from "~/utils/navigation";
 
 const routeItem: RouteMenuItem = {
   kind: "route",

@@ -107,8 +107,8 @@
         URL (QRコード)
       </label>
       <input
-        :class="FORM_STANDALONE_INPUT_CLASS"
         id="url"
+        :class="FORM_STANDALONE_INPUT_CLASS"
         placeholder="URLを入力"
         type="url"
         v-model="userInfo.url"
@@ -118,7 +118,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { VirtualBackgroundUserInfo } from "~/utils/virtualBackground";
 import {
   FORM_INPUT_CLASS,
   FORM_INPUT_PREFIX_CLASS,
@@ -126,6 +125,7 @@ import {
   FORM_SELECT_CLASS,
   FORM_STANDALONE_INPUT_CLASS,
 } from "~/utils/uiClasses";
+import type { VirtualBackgroundUserInfo } from "~/utils/virtualBackground";
 import {
   STRENGTHS_FINDER_LANGUAGE_OPTIONS,
   STRENGTHS_FINDER_POSITION_OPTIONS,

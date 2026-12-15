@@ -206,10 +206,7 @@
       title="RecipeManager/CustomCrafting"
     >
       <p>
-        <AppTextLink
-          to="/original_recipes"
-          >独自レシピ</AppTextLink
-        >
+        <AppTextLink to="/original_recipes">独自レシピ</AppTextLink>
         <span>のページにてレシピ一覧参照</span>
       </p>
     </SubSection>
