@@ -1,4 +1,4 @@
-FROM node:26.15.0-bookworm
+FROM node:26.15.1-bookworm
 
 # グローバルに pnpm を入れる
 RUN npm install -g pnpm@12.29.0
